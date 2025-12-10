@@ -1,0 +1,390 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'PingFang HK'}
+    span.s2 {font: 12.0px 'Apple Color Emoji'}
+    span.s3 {font: 12.0px 'Zapf Dingbats'}
+    span.s4 {font: 12.0px '.New York'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-HK"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;<span class="s1">奶油財務管家</span>&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/vue@3/dist/vue.global.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* <span class="s1">自定義奶油色系與字體</span> */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #F9F7F2; /* <span class="s1">淺奶油底色</span> */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #FFFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #E6D5B8; /* <span class="s1">奶茶色按鈕</span> */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #5D5446;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.95);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #DNC6A2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* <span class="s1">隱藏</span> Scrollbar <span class="s1">但保持滑動</span> */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-gray-600"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="app" class="max-w-md mx-auto min-h-screen relative pb-20"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="p-6 flex justify-between items-center sticky top-0 bg-[#F9F7F2] z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-2xl font-bold text-[#5D5446]"&gt;<span class="s1">我的資產</span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-gray-400"&gt;<span class="s1">家庭財務總覽</span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button @click="simulateLiveUpdate" class="p-2 bg-white rounded-full shadow-sm hover:shadow-md transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#5D5446]" :class="{'animate-spin': isLoading}" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="px-6 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card p-6 bg-gradient-to-br from-[#E6D5B8] to-[#F0E6D2] text-[#5D5446]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm opacity-80 mb-1"&gt;<span class="s1">淨資產總額</span> (HKD)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-4xl font-bold tracking-tight"&gt;${{ formatNumber(totalNetWorth) }}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-4 flex items-center text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span :class="totalPnL &gt;= 0 ? 'text-green-700' : 'text-red-600'" class="font-bold flex items-center bg-white/40 px-2 py-1 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{{ totalPnL &gt;= 0 ? '+' : '' }}{{ formatNumber(totalPnL) }} ({{ totalPnLPercent }}%)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="ml-2 opacity-70"&gt;<span class="s1">總盈虧</span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="px-6 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-lg font-bold text-[#5D5446] mb-3"&gt;<span class="s1">資產分佈</span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card p-4 h-64 flex justify-center items-center relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;canvas id="assetChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-if="holdings.length === 0" class="absolute text-gray-400 text-sm"&gt;<span class="s1">暫無數據</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex space-x-4 mb-4 border-b border-gray-200 pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button @click="activeTab = 'savings'" :class="activeTab === 'savings' ? 'text-[#5D5446] border-b-2 border-[#5D5446]' : 'text-gray-400'" class="pb-2 font-medium transition"&gt;<span class="s1">存款</span> (Cash)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button @click="activeTab = 'investments'" :class="activeTab === 'investments' ? 'text-[#5D5446] border-b-2 border-[#5D5446]' : 'text-gray-400'" class="pb-2 font-medium transition"&gt;<span class="s1">投資</span> (Invest)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div v-if="activeTab === 'savings'" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-for="(item, index) in savingsList" :key="index" class="card p-4 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 rounded-full bg-[#F2EFE9] flex items-center justify-center text-xl"&gt;<span class="s2">🏦</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-bold text-[#5D5446]"&gt;{{ item.bank }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-gray-400"&gt;{{ item.currency }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-bold text-[#5D5446]"&gt;${{ formatNumber(item.amount) }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button @click="showModal = 'savings'" class="w-full py-3 rounded-xl border-2 border-dashed border-[#E6D5B8] text-[#9C8F7A] font-medium hover:bg-[#F9F7F2] transition"&gt;+ <span class="s1">新增存款</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div v-if="activeTab === 'investments'" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div v-for="(item, index) in investmentList" :key="index" class="card p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-start mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-10 h-10 rounded-full bg-[#F2EFE9] flex items-center justify-center text-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{{ getIcon(item.type) }}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="font-bold text-[#5D5446]"&gt;{{ item.name }} &lt;span class="text-xs bg-gray-100 px-1 rounded text-gray-500"&gt;{{ item.ticker }}&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-400"&gt;{{ item.broker }} · {{ item.type }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-bold text-[#5D5446]"&gt;${{ formatNumber(item.currentValue) }}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p :class="item.pnl &gt;= 0 ? 'text-green-500' : 'text-red-500'" class="text-xs font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{{ item.pnl &gt;= 0 ? '+' : '' }}{{ formatNumber(item.pnl) }} ({{ item.pnlPercent }}%)</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-end items-center gap-1 text-[10px] text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span><span class="s1">已連接至</span> {{ getDataSource(item.type) }}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button @click="showModal = 'investments'" class="w-full py-3 rounded-xl border-2 border-dashed border-[#E6D5B8] text-[#9C8F7A] font-medium hover:bg-[#F9F7F2] transition"&gt;+ <span class="s1">新增投資</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div v-if="showModal" class="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl animate-slide-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-xl font-bold text-[#5D5446]"&gt;{{ showModal === 'savings' ? '<span class="s1">新增存款</span>' : '<span class="s1">新增投資</span>' }}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button @click="closeModal" class="text-gray-400 hover:text-gray-600"&gt;<span class="s3">✕</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form v-if="showModal === 'savings'" @submit.prevent="addSavings" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">銀行</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select v-model="newSavings.bank" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E6D5B8]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option&gt;HSBC&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option&gt;BoC (<span class="s1">中銀</span>)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option&gt;<span class="s1">渣打銀行</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option&gt;Hang Seng&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option&gt;<span class="s1">現金</span> (Cash)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-1/3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">貨幣</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select v-model="newSavings.currency" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;HKD&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;USD&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;JPY&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;GBP&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-2/3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">金額</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" v-model.number="newSavings.amount" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E6D5B8]" placeholder="0.00"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="submit" class="w-full btn-primary py-3 rounded-xl font-bold mt-4"&gt;<span class="s1">確認新增</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form v-if="showModal === 'investments'" @submit.prevent="addInvestment" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-1/2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">種類</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select v-model="newInvest.type" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Stock"&gt;<span class="s1">股票</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="RealEstate"&gt;<span class="s1">房地產</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Gold"&gt;<span class="s1">黃金</span>/<span class="s1">貴金屬</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="Crypto"&gt;<span class="s1">加密貨幣</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-1/2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">券商</span>/<span class="s1">平台</span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select v-model="newInvest.broker" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;<span class="s1">富途</span> (Futu)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;Interactive Brokers&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;<span class="s1">銀行證券戶口</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option&gt;<span class="s1">實體持有</span>&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">名稱</span> (<span class="s1">或代號</span>)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" v-model="newInvest.name" placeholder="<span class="s1">例如</span>: AAPL, <span class="s1">匯豐</span>, <span class="s1">將軍澳中心</span>" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E6D5B8]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-1/2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">成本價</span> (Total)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" v-model.number="newInvest.cost" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200" placeholder="0.00"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-1/2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-bold text-gray-500 uppercase mb-1"&gt;<span class="s1">現價</span> (Total)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" v-model.number="newInvest.currentValue" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-200" placeholder="0.00"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="submit" class="w-full btn-primary py-3 rounded-xl font-bold mt-4"&gt;<span class="s1">確認新增</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { createApp, ref, computed, onMounted, watch } = Vue;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>createApp({</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setup() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const activeTab = ref('savings');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const showModal = ref(null); // 'savings' or 'investments' or null</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isLoading = ref(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let chartInstance = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. <span class="s1">數據結構</span> (Mock Data)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const savingsList = ref([</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ bank: 'HSBC', currency: 'HKD', amount: 150000 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ bank: 'BoC (<span class="s1">中銀</span>)', currency: 'USD', amount: 50000 } // Assume converted</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const investmentList = ref([</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ type: 'Stock', broker: '<span class="s1">富途</span>', name: 'Apple Inc', ticker: 'AAPL', currency: 'USD', cost: 80000, currentValue: 120000 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ type: 'Gold', broker: '<span class="s1">實體</span>', name: '<span class="s1">金條</span>', ticker: 'GOLD', currency: 'HKD', cost: 30000, currentValue: 35000 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// <span class="s1">表單暫存</span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newSavings = ref({ bank: 'HSBC', currency: 'HKD', amount: '' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newInvest = ref({ type: 'Stock', broker: '<span class="s1">富途</span>', name: '', cost: '', currentValue: '' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. <span class="s1">計算屬性</span> (Computed)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalSavings = computed(() =&gt; savingsList.value.reduce((sum, item) =&gt; sum + item.amount, 0));</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalInvestments = computed(() =&gt; investmentList.value.reduce((sum, item) =&gt; sum + item.currentValue, 0));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalInvestCost = computed(() =&gt; investmentList.value.reduce((sum, item) =&gt; sum + item.cost, 0));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalNetWorth = computed(() =&gt; totalSavings.value + totalInvestments.value);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// <span class="s1">投資盈虧計算</span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalPnL = computed(() =&gt; totalInvestments.value - totalInvestCost.value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalPnLPercent = computed(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (totalInvestCost.value === 0) return 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return ((totalPnL.value / totalInvestCost.value) * 100).toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// <span class="s1">每個投資項目的盈虧</span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>investmentList.value.forEach(item =&gt; updateItemPnL(item));</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function updateItemPnL(item) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.pnl = item.currentValue - item.cost;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>item.pnlPercent = item.cost === 0 ? 0 : ((item.pnl / item.cost) * 100).toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 3. Methods</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const formatNumber = (num) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const getIcon = (type) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>switch(type) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Stock': return '<span class="s2">📈</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'RealEstate': return '<span class="s2">🏠</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Gold': return '<span class="s2">🧈</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Crypto': return '<span class="s4">₿</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>default: return '<span class="s2">📄</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const getDataSource = (type) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>switch(type) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Stock': return 'Nasdaq/HKEX';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'RealEstate': return '<span class="s1">銀行估價網</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'Gold': return '<span class="s1">國際金價</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>default: return '<span class="s1">市場數據</span>';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const closeModal = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showModal.value = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Reset forms</p>
+<p class="p1"><span class="Apple-converted-space">                </span>newSavings.value = { bank: 'HSBC', currency: 'HKD', amount: '' };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>newInvest.value = { type: 'Stock', broker: '<span class="s1">富途</span>', name: '', cost: '', currentValue: '' };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addSavings = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>savingsList.value.push({ ...newSavings.value });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateChart();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addInvestment = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const item = { ...newInvest.value, ticker: newInvest.value.name.substring(0,4).toUpperCase() };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateItemPnL(item);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>investmentList.value.push(item);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateChart();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// <span class="s1">模擬實時更新</span> (Simulate API Call)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const simulateLiveUpdate = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isLoading.value = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// <span class="s1">隨機波動模擬股價變化</span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>investmentList.value.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const randomChange = 1 + (Math.random() * 0.1 - 0.05); // +/- 5%</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>item.currentValue = Math.floor(item.currentValue * randomChange);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>updateItemPnL(item);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateChart();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isLoading.value = false;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alert("<span class="s1">已從市場獲取最新價格！</span>");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 1500);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 4. Chart.js <span class="s1">整合</span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const initChart = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ctx = document.getElementById('assetChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>chartInstance = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>labels: ['<span class="s1">存款</span>', '<span class="s1">股票</span>', '<span class="s1">房產</span>', '<span class="s1">黃金</span>', '<span class="s1">其他</span>'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>data: [0, 0, 0, 0, 0], // Init placeholder</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>backgroundColor: ['#E6D5B8', '#C3B091', '#8E806A', '#F4E4BC', '#DNC6A2'],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderWidth: 0</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>cutout: '70%',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>legend: { position: 'right', labels: { boxWidth: 10, usePointStyle: true } }</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateChart();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const updateChart = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(!chartInstance) return;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Categorize data for chart</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const savings = totalSavings.value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const stocks = investmentList.value.filter(i =&gt; i.type === 'Stock').reduce((a, b) =&gt; a + b.currentValue, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const realEstate = investmentList.value.filter(i =&gt; i.type === 'RealEstate').reduce((a, b) =&gt; a + b.currentValue, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const gold = investmentList.value.filter(i =&gt; i.type === 'Gold').reduce((a, b) =&gt; a + b.currentValue, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const others = investmentList.value.filter(i =&gt; !['Stock', 'RealEstate', 'Gold'].includes(i.type)).reduce((a, b) =&gt; a + b.currentValue, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>chartInstance.data.datasets[0].data = [savings, stocks, realEstate, gold, others];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>chartInstance.update();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>onMounted(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initChart();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>activeTab, showModal, isLoading,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>savingsList, investmentList,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>newSavings, newInvest,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalNetWorth, totalPnL, totalPnLPercent,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>formatNumber, getIcon, getDataSource,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeModal, addSavings, addInvestment, simulateLiveUpdate</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).mount('#app');</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
